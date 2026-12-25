@@ -60,9 +60,13 @@ once you are done.
 
 1. `make` builds the project cleanly with no warnings.
 2. `./sort` produces correctly sorted output for a sample input.
-3. `./sort` runs clean under `valgrind --leak-check=full`.
-4. A rebuild with `-fsanitize=address -fsanitize=undefined` runs
+3. `./sort` returns exit code 1 when given a missing file.
+4. `./sort` returns exit code 1 when given no arguments.
+5. `./sort` runs clean under `valgrind --leak-check=full`.
+6. A rebuild with `-fsanitize=address -fsanitize=undefined` runs
    clean on the same input.
+7. `make release` rebuilds from scratch and produces a stripped binary
+   smaller than the debug build.
 
 The tester does not check that you found the bugs in any particular
 order, or that you used any specific tool — only that the final
